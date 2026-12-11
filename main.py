@@ -13,6 +13,7 @@ OUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
 
 
 def main() -> None:
+    assert 1 <= len(LINE) <= 120 and "\n" not in LINE, "line must fit the 1-120 gate on one line"
     os.makedirs(OUT_DIR, exist_ok=True)
     with open(os.path.join(OUT_DIR, "entry.txt"), "w", encoding="utf-8") as f:
         f.write(LINE + "\n")
